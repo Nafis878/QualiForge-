@@ -80,7 +80,7 @@
                 @endphp
 
                 <a href="{{ route('admin.subscription-requests.index') }}"
-                    class="relative inline-flex items-center me-2 text-gray-500 hover:text-cyan-400"
+                    class="relative z-10 inline-flex items-center me-2 -ms-2 text-gray-500 hover:text-cyan-400"
                     title="Subscription Inbox">
 
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -89,11 +89,7 @@
                             d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
                     </svg>
 
-                    @if ($newSubscriptionRequestCount > 0)
-                    <span class="absolute -top-2 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center">
-                        {{ $newSubscriptionRequestCount >= 5 ? '5+' : $newSubscriptionRequestCount }}
-                    </span>
-                    @endif
+    
                 </a>
                 @endif
 

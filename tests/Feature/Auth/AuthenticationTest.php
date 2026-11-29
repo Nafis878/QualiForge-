@@ -1,15 +1,21 @@
 <?php
 
 use App\Models\User;
+use App\UserRole;
 
 test('login screen can be rendered', function () {
+    /** @var \Tests\TestCase $this */
+
     $response = $this->get('/login');
 
     $response->assertStatus(200);
 });
 
 test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create();
+    /** @var \Tests\TestCase $this */
+    $user = User::factory()->create([
+        'role' => UserRole::SYSTEM_ADMINISTRATOR,
+    ]);
 
     $response = $this->post('/login', [
         'email' => $user->email,
@@ -17,10 +23,12 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
+
     $response->assertRedirect(route('dashboard', absolute: false));
 });
 
 test('users can not authenticate with invalid password', function () {
+    /** @var \Tests\TestCase $this */
     $user = User::factory()->create();
 
     $this->post('/login', [
@@ -32,10 +40,12 @@ test('users can not authenticate with invalid password', function () {
 });
 
 test('users can logout', function () {
+    /** @var \Tests\TestCase $this */
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->post('/logout');
 
     $this->assertGuest();
+
     $response->assertRedirect('/');
 });
