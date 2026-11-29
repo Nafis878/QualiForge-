@@ -464,11 +464,18 @@
                         </a>
                     </li>
 
+
                     <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="{{ route('subscription-requests.create') }}"
+                            class="btn qf-login-btn me-lg-2 mb-2 mb-lg-0">
+                            Request Access
+                        </a>
+
                         <a href="{{ route('login') }}" class="btn qf-login-btn">
                             Sign in
                         </a>
                     </li>
+
 
                 </ul>
 
