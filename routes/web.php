@@ -25,6 +25,7 @@ use App\Http\Controllers\ProductionSupervisor\CorrectiveActionController;
 use App\Http\Controllers\ProductionSupervisor\CorrectiveActionEvidenceController;
 use App\Http\Controllers\ProductionSupervisor\OperationalIssueController;
 use App\Http\Controllers\SubscriptionRequestController;
+use App\Http\Controllers\Admin\SubscriptionRequestManagementController;
 
 
 
@@ -340,6 +341,24 @@ Route::middleware(['auth', 'active', 'absolute'])->group(function () {
             ->middleware('role:system_administrator')
             ->name('companies.toggle-status');
     });
+
+
+
+
+    /*
+|--------------------------------------------------------------------------
+| System Administrator - Subscription Requests
+|--------------------------------------------------------------------------
+*/
+
+    Route::middleware('role:system_administrator')
+        ->prefix('admin/subscription-requests')
+        ->name('admin.subscription-requests.')
+        ->group(function () {
+
+            Route::get('/', [SubscriptionRequestManagementController::class, 'index'])
+                ->name('index');
+        });
 
 
     /*
