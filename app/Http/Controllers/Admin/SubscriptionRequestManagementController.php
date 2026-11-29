@@ -4,31 +4,20 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SubscriptionRequest;
-use Illuminate\Http\Request;
 use App\Models\SubscriptionRequestNote;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class SubscriptionRequestManagementController extends Controller
 {
-    /**
-     * Display subscription requests in the admin inbox.
-     */
     public function index(Request $request)
     {
         $validated = $request->validate([
-            'status' => [
-                'nullable',
-                'in:new,reviewing,approved,rejected',
-            ],
-            'search' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
+            'status' => ['nullable', 'in:new,reviewing,approved,rejected'],
+            'search' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $query = SubscriptionRequest::query()
-            ->with('reviewer');
+        $query = SubscriptionRequest::query()->with('reviewer');
 
         if (!empty($validated['status'])) {
             $query->where('status', $validated['status']);
@@ -72,22 +61,15 @@ class SubscriptionRequestManagementController extends Controller
         ));
     }
 
-    /**
-     * Display a single subscription request.
-     */
-
     public function show(int $id)
     {
         $subscriptionRequest = SubscriptionRequest::with([
             'reviewer',
-            'provisionedCompany',
             'notes.author',
         ])->findOrFail($id);
 
         return view('admin.subscription-requests.show', compact('subscriptionRequest'));
     }
-
-
 
     public function updateStatus(Request $request, int $id)
     {
@@ -96,16 +78,6 @@ class SubscriptionRequestManagementController extends Controller
         ]);
 
         $subscriptionRequest = SubscriptionRequest::findOrFail($id);
-
-        // A provisioned request must remain approved.
-        if (
-            $subscriptionRequest->provisioned_company_id !== null &&
-            $validated['status'] !== SubscriptionRequest::STATUS_APPROVED
-        ) {
-            return back()->withErrors([
-                'status' => 'This request is already provisioned and cannot be moved to another status.',
-            ]);
-        }
 
         $subscriptionRequest->update([
             'status' => $validated['status'],

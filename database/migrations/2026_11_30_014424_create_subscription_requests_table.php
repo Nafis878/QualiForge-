@@ -33,12 +33,7 @@ return new class extends Migration
 
             $table->timestamp('reviewed_at')->nullable();
 
-            // Company created from this request
-            $table->foreignId('provisioned_company_id')
-                ->nullable()
-                ->unique()
-                ->constrained('companies')
-                ->restrictOnDelete();
+            
 
             $table->timestamps();
 

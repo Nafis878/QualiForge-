@@ -24,7 +24,6 @@ class SubscriptionRequest extends Model
         'status',
         'reviewed_by',
         'reviewed_at',
-        'provisioned_company_id',
     ];
 
     protected function casts(): array
@@ -37,11 +36,6 @@ class SubscriptionRequest extends Model
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
-    }
-
-    public function provisionedCompany(): BelongsTo
-    {
-        return $this->belongsTo(Company::class, 'provisioned_company_id');
     }
 
     public function notes(): HasMany

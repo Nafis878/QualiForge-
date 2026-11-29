@@ -66,8 +66,37 @@
             </div>
 
 
+
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
+
+
+                @if (auth()->user()->hasRole(\App\UserRole::SYSTEM_ADMINISTRATOR))
+                @php
+                $newSubscriptionRequestCount = \App\Models\SubscriptionRequest::where(
+                'status',
+                \App\Models\SubscriptionRequest::STATUS_NEW
+                )->count();
+                @endphp
+
+                <a href="{{ route('admin.subscription-requests.index') }}"
+                    class="relative inline-flex items-center me-2 text-gray-500 hover:text-cyan-400"
+                    title="Subscription Inbox">
+
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                    </svg>
+
+                    @if ($newSubscriptionRequestCount > 0)
+                    <span class="absolute -top-2 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center">
+                        {{ $newSubscriptionRequestCount >= 5 ? '5+' : $newSubscriptionRequestCount }}
+                    </span>
+                    @endif
+                </a>
+                @endif
+
 
                 <x-dropdown align="right" width="48">
 
@@ -76,8 +105,10 @@
                         <button
                             class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
 
-                            <div>
+                            <div class="flex items-center gap-2">
                                 {{ Auth::user()->name }}
+
+
                             </div>
 
                             <div class="ms-1">
