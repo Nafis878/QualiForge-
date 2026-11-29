@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SubscriptionRequest;
 use Illuminate\Http\Request;
+use App\Models\SubscriptionRequestNote;
+use Illuminate\Support\Facades\Auth;
 
 class SubscriptionRequestManagementController extends Controller
 {
@@ -68,5 +70,99 @@ class SubscriptionRequestManagementController extends Controller
             'subscriptionRequests',
             'requestCounts'
         ));
+    }
+
+    /**
+     * Display a single subscription request.
+     */
+
+    public function show(int $id)
+    {
+        $subscriptionRequest = SubscriptionRequest::with([
+            'reviewer',
+            'provisionedCompany',
+            'notes.author',
+        ])->findOrFail($id);
+
+        return view('admin.subscription-requests.show', compact('subscriptionRequest'));
+    }
+
+
+
+    public function updateStatus(Request $request, int $id)
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'in:new,reviewing,approved,rejected'],
+        ]);
+
+        $subscriptionRequest = SubscriptionRequest::findOrFail($id);
+
+        // A provisioned request must remain approved.
+        if (
+            $subscriptionRequest->provisioned_company_id !== null &&
+            $validated['status'] !== SubscriptionRequest::STATUS_APPROVED
+        ) {
+            return back()->withErrors([
+                'status' => 'This request is already provisioned and cannot be moved to another status.',
+            ]);
+        }
+
+        $subscriptionRequest->update([
+            'status' => $validated['status'],
+            'reviewed_by' => $validated['status'] === SubscriptionRequest::STATUS_NEW
+                ? null
+                : Auth::id(),
+            'reviewed_at' => $validated['status'] === SubscriptionRequest::STATUS_NEW
+                ? null
+                : now(),
+        ]);
+
+        return back()->with('success', 'Request status updated successfully.');
+    }
+
+    public function storeNote(Request $request, int $id)
+    {
+        $validated = $request->validate([
+            'note' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $subscriptionRequest = SubscriptionRequest::findOrFail($id);
+
+        $subscriptionRequest->notes()->create([
+            'user_id' => Auth::id(),
+            'note' => $validated['note'],
+        ]);
+
+        return back()->with('success', 'Internal note added successfully.');
+    }
+
+    public function updateNote(Request $request, int $id, int $noteId)
+    {
+        $validated = $request->validate([
+            'note' => ['required', 'string', 'max:5000'],
+        ]);
+
+        SubscriptionRequest::findOrFail($id);
+
+        $note = SubscriptionRequestNote::where('subscription_request_id', $id)
+            ->findOrFail($noteId);
+
+        $note->update([
+            'note' => $validated['note'],
+        ]);
+
+        return back()->with('success', 'Internal note updated successfully.');
+    }
+
+    public function destroyNote(int $id, int $noteId)
+    {
+        SubscriptionRequest::findOrFail($id);
+
+        $note = SubscriptionRequestNote::where('subscription_request_id', $id)
+            ->findOrFail($noteId);
+
+        $note->delete();
+
+        return back()->with('success', 'Internal note deleted successfully.');
     }
 }

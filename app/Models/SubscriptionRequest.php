@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SubscriptionRequest extends Model
 {
@@ -41,5 +42,11 @@ class SubscriptionRequest extends Model
     public function provisionedCompany(): BelongsTo
     {
         return $this->belongsTo(Company::class, 'provisioned_company_id');
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(SubscriptionRequestNote::class)
+            ->latest();
     }
 }

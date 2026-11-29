@@ -358,6 +358,31 @@ Route::middleware(['auth', 'active', 'absolute'])->group(function () {
 
             Route::get('/', [SubscriptionRequestManagementController::class, 'index'])
                 ->name('index');
+
+            Route::get('/{id}', [SubscriptionRequestManagementController::class, 'show'])
+                ->whereNumber('id')
+                ->name('show');
+
+
+            Route::patch('/{id}/status', [
+                SubscriptionRequestManagementController::class,
+                'updateStatus'
+            ])->whereNumber('id')->name('status.update');
+
+            Route::post('/{id}/notes', [
+                SubscriptionRequestManagementController::class,
+                'storeNote'
+            ])->whereNumber('id')->name('notes.store');
+
+            Route::patch('/{id}/notes/{noteId}', [
+                SubscriptionRequestManagementController::class,
+                'updateNote'
+            ])->whereNumber('id')->whereNumber('noteId')->name('notes.update');
+
+            Route::delete('/{id}/notes/{noteId}', [
+                SubscriptionRequestManagementController::class,
+                'destroyNote'
+            ])->whereNumber('id')->whereNumber('noteId')->name('notes.destroy');
         });
 
 

@@ -69,7 +69,7 @@
                 background: #fbf8f3;
                 border: 1px solid #e8ded1;
                 border-radius: 12px;
-                box-shadow: 0 3px 14px rgba(74,55,36,.045);
+                box-shadow: 0 3px 14px rgba(74, 55, 36, .045);
             }
 
             .sr-toolbar {
@@ -154,7 +154,7 @@
 
             .sr-search input:focus {
                 border-color: #d69a72;
-                box-shadow: 0 0 0 3px rgba(198,106,53,.09);
+                box-shadow: 0 0 0 3px rgba(198, 106, 53, .09);
             }
 
             .sr-search button {
@@ -403,36 +403,36 @@
 
                     <div class="sr-tabs">
                         @foreach ([
-                            'all' => 'All',
-                            'new' => 'New',
-                            'reviewing' => 'Reviewing',
-                            'approved' => 'Approved',
-                            'rejected' => 'Rejected',
+                        'all' => 'All',
+                        'new' => 'New',
+                        'reviewing' => 'Reviewing',
+                        'approved' => 'Approved',
+                        'rejected' => 'Rejected',
                         ] as $key => $label)
 
-                            <a href="{{ route('admin.subscription-requests.index', array_filter([
+                        <a href="{{ route('admin.subscription-requests.index', array_filter([
                                 'status' => $key === 'all' ? null : $key,
                                 'search' => request('search'),
                             ])) }}"
-                               class="sr-tab {{ request('status', 'all') === $key ? 'active' : '' }}">
+                            class="sr-tab {{ request('status', 'all') === $key ? 'active' : '' }}">
 
-                                {{ $label }}
+                            {{ $label }}
 
-                                <span class="sr-tab-count">
-                                    {{ $requestCounts[$key === 'all' ? 'all' : $key] }}
-                                </span>
-                            </a>
+                            <span class="sr-tab-count">
+                                {{ $requestCounts[$key === 'all' ? 'all' : $key] }}
+                            </span>
+                        </a>
                         @endforeach
                     </div>
 
                     <form method="GET"
-                          action="{{ route('admin.subscription-requests.index') }}"
-                          class="sr-search">
+                        action="{{ route('admin.subscription-requests.index') }}"
+                        class="sr-search">
 
                         @if(request('status'))
-                            <input type="hidden"
-                                   name="status"
-                                   value="{{ request('status') }}">
+                        <input type="hidden"
+                            name="status"
+                            value="{{ request('status') }}">
                         @endif
 
                         <input
@@ -446,10 +446,10 @@
                         </button>
 
                         @if(request()->hasAny(['search', 'status']))
-                            <a href="{{ route('admin.subscription-requests.index') }}"
-                               class="sr-clear">
-                                Clear
-                            </a>
+                        <a href="{{ route('admin.subscription-requests.index') }}"
+                            class="sr-clear">
+                            Clear
+                        </a>
                         @endif
                     </form>
 
@@ -471,78 +471,76 @@
 
                         <tbody>
                             @forelse($subscriptionRequests as $subscriptionRequest)
-                                <tr>
-                                    <td>
-                                        <div class="sr-company">
-                                            {{ $subscriptionRequest->company_name }}
-                                        </div>
-                                        <div class="sr-id">
-                                            #{{ $subscriptionRequest->id }}
-                                        </div>
-                                    </td>
+                            <tr>
+                                <td>
+                                    <div class="sr-company">
+                                        {{ $subscriptionRequest->company_name }}
+                                    </div>
+                                    <div class="sr-id">
+                                        #{{ $subscriptionRequest->id }}
+                                    </div>
+                                </td>
 
-                                    <td>
-                                        <div class="sr-contact">
-                                            {{ $subscriptionRequest->contact_name }}
-                                        </div>
-                                        <div class="sr-secondary">
-                                            {{ $subscriptionRequest->phone ?: 'No phone' }}
-                                        </div>
-                                    </td>
+                                <td>
+                                    <div class="sr-contact">
+                                        {{ $subscriptionRequest->contact_name }}
+                                    </div>
+                                    <div class="sr-secondary">
+                                        {{ $subscriptionRequest->phone ?: 'No phone' }}
+                                    </div>
+                                </td>
 
-                                    <td>{{ $subscriptionRequest->email }}</td>
+                                <td>{{ $subscriptionRequest->email }}</td>
 
-                                    <td>
-                                        {{ $subscriptionRequest->industry ?: '—' }}
-                                    </td>
+                                <td>
+                                    {{ $subscriptionRequest->industry ?: '—' }}
+                                </td>
 
-                                    <td>
-                                        <div>
-                                            {{ $subscriptionRequest->created_at->format('d M Y') }}
-                                        </div>
-                                        <div class="sr-secondary">
-                                            {{ $subscriptionRequest->created_at->format('h:i A') }}
-                                        </div>
-                                    </td>
+                                <td>
+                                    <div>
+                                        {{ $subscriptionRequest->created_at->format('d M Y') }}
+                                    </div>
+                                    <div class="sr-secondary">
+                                        {{ $subscriptionRequest->created_at->format('h:i A') }}
+                                    </div>
+                                </td>
 
-                                    <td>
-                                        <span class="sr-status sr-{{ $subscriptionRequest->status }}">
-                                            <span class="sr-status-dot"></span>
-                                            {{ ucfirst(str_replace('_', ' ', $subscriptionRequest->status)) }}
-                                        </span>
-                                    </td>
+                                <td>
+                                    <span class="sr-status sr-{{ $subscriptionRequest->status }}">
+                                        <span class="sr-status-dot"></span>
+                                        {{ ucfirst(str_replace('_', ' ', $subscriptionRequest->status)) }}
+                                    </span>
+                                </td>
 
-                                    <td>
-                                        <a href="#"
-                                           class="sr-view"
-                                           title="Request details will be enabled in the next step">
-                                            View
-                                            <i class="bi bi-arrow-up-right"></i>
-                                        </a>
-                                    </td>
-                                </tr>
+                                <td>
+                                    <a href="{{ route('admin.subscription-requests.show', $subscriptionRequest->id) }}"
+                                        class="sr-view">
+                                        View <i class="bi bi-arrow-up-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
 
                             @empty
-                                <tr>
-                                    <td colspan="7">
-                                        <div class="sr-empty">
-                                            <i class="bi bi-inbox d-block mb-3"></i>
-                                            <strong>No requests found</strong>
-                                            <div class="small mt-2">
-                                                Incoming subscription requests will appear here.
-                                            </div>
+                            <tr>
+                                <td colspan="7">
+                                    <div class="sr-empty">
+                                        <i class="bi bi-inbox d-block mb-3"></i>
+                                        <strong>No requests found</strong>
+                                        <div class="small mt-2">
+                                            Incoming subscription requests will appear here.
                                         </div>
-                                    </td>
-                                </tr>
+                                    </div>
+                                </td>
+                            </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
 
                 @if($subscriptionRequests->hasPages())
-                    <div class="sr-pagination">
-                        {{ $subscriptionRequests->links() }}
-                    </div>
+                <div class="sr-pagination">
+                    {{ $subscriptionRequests->links() }}
+                </div>
                 @endif
 
             </div>
