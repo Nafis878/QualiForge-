@@ -24,6 +24,8 @@ use App\Http\Controllers\ProductionSupervisor\ProductionMonitoringController;
 use App\Http\Controllers\ProductionSupervisor\CorrectiveActionController;
 use App\Http\Controllers\ProductionSupervisor\CorrectiveActionEvidenceController;
 use App\Http\Controllers\ProductionSupervisor\OperationalIssueController;
+use App\Http\Controllers\SubscriptionRequestController;
+
 
 
 
@@ -397,6 +399,20 @@ Route::middleware(['auth', 'active', 'absolute'])->group(function () {
         ->name('profile.photo.delete');
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| Public Subscription Requests
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('throttle:5,10')->group(function () {
+    Route::get('/request-subscription', [SubscriptionRequestController::class, 'create'])
+        ->name('subscription-requests.create');
+
+    Route::post('/request-subscription', [SubscriptionRequestController::class, 'store'])
+        ->name('subscription-requests.store');
+});
 
 /*
 |--------------------------------------------------------------------------
